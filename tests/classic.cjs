@@ -1,0 +1,7 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
+const rows=vm.runInNewContext(fs.readFileSync('Server/wwwroot/classic.js','utf8')+'\nclassics')
+assert.equal(rows.length,847)
+for(let y=1970;y<=1982;y++)assert(rows.some(([year,,spec])=>year===y && spec.length))
+assert.equal(rows.filter(([year])=>year===1970).length,58)
+assert(rows.some(([year,name,spec])=>year===1970 && name==='Chevrolet Chevelle Malibu' && spec[0][0]===8))
+console.log('Historical catalog OK')

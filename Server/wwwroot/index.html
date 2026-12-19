@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>WAINK</title>
+<link rel="stylesheet" href="style.css">
+<header><strong><img src="waink.svg" alt="" width="42" height="42" style="border-radius:12px">WAINK</strong><button id="garage">Garage · 0</button></header>
+<main>
+<section id="scanner">
+<div id="frame">
+<img id="scene" src="scene.svg" alt="" hidden>
+<video id="live" autoplay playsinline muted hidden></video>
+<canvas id="shot" hidden></canvas>
+<div id="tag">● &nbsp;KAMERA</div><div id="target"><div id="laser"></div></div>
+<div id="zoom" hidden><button data-zoom="1" aria-pressed="true">1×</button><button data-zoom="1.5" aria-pressed="false">1,5×</button><button data-zoom="2" aria-pressed="false">2×</button></div>
+<div id="hint">Kamera startet …</div>
+</div>
+<div class="actions">
+<label class="picker" id="gallery"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m4 18 5-4 3 2 5-5 4 5"/></svg>Galerie<input type="file" accept="image/*" id="file"></label>
+<button id="upload" hidden>Galerie</button>
+<button id="camera">Kamera starten</button>
+<button id="stop" hidden><svg viewBox="0 0 24 24"><path d="M12 2v10M6 5a9 9 0 1 0 12 0"/></svg>Kamera aus</button>
+<button id="demo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z"/></svg>Demo</button>
+</div>
+<button class="history" id="browse">Oldtimer-Katalog · 1970–1982</button>
+<label class="picker" id="fallback" hidden>Foto aufnehmen<input type="file" accept="image/*" capture="environment" id="still"></label>
+</section>
+<section id="card" hidden>
+<img id="snapshot" alt="Gescannter Bildausschnitt" hidden><small id="source"></small><h1 id="model"></h1>
+<div class="price" id="price">Angebotspreise · DE<b id="value"></b></div>
+<p id="comparison" hidden></p><dl id="fields"></dl><p id="details"></p>
+<button id="compare" class="history">Modelljahr im Oldtimer-Katalog prüfen</button>
+<label id="label">Marke und Modell merken<input id="name" maxlength="60" placeholder="z. B. BMW M3"></label>
+<button class="primary" id="save">In Garage speichern</button>
+</section>
+<section id="collection" hidden><small>AUF DIESEM GERÄT</small><h1>Meine Garage</h1><div id="list"></div></section>
+<button id="back" hidden>← Zum Scanner</button>
+<p id="status" role="status"></p>
+</main>
+<dialog id="archive">
+<form method="dialog"><button aria-label="Katalog schließen">×</button></form>
+<small>1970 – 1982</small><h1>Oldtimer</h1>
+<input type="search" id="query" placeholder="Marke oder Modell" aria-label="Marke oder Modell suchen">
+<select id="period" aria-label="Modelljahr"><option value="">Alle Jahrgänge</option></select>
+<p id="count"></p><div id="matches"></div>
+<p>Modelljahre aus dem Fahrzeugmodell und UCI Auto MPG. Motorangaben beschreiben Referenzfahrzeuge. Ein gewähltes Jahr ist keine Bestätigung des Baujahrs.</p>
+</dialog>
+<footer>Offline · Bilder bleiben auf deinem Gerät</footer>
+<script>if(location.hostname !== "appassets.androidplatform.net")document.write('<script src="_framework/hybridwebview.js"><\/script>')</script>
+<script src="classic.js"></script><script src="vehicles.js"></script>
+<script src="app.js"></script>
+</html>

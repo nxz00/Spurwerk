@@ -1,0 +1,18 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
+const ctx={}
+vm.runInNewContext(fs.readFileSync('Server/wwwroot/vehicles.js','utf8'),ctx)
+const catalog=JSON.parse(fs.readFileSync('AndroidStudio/app/src/main/assets/catalog.json'))
+assert.equal(catalog[0].length,8949)
+const lookup=(name,y)=>catalog[0].findIndex(([n,t])=>n===name&&y===t)
+const bmw=lookup('BMW 3er',2016),golf=lookup('Volkswagen Golf',2012)
+const base={model:'Unklarer Treffer'}
+const classify=r=>ctx.vehicleResult(r,catalog,base)
+assert.equal(classify([[bmw,.7]]).model,'BMW 3er')
+assert.equal(classify([[bmw,.7]]).yearGuess,'2016')
+assert.match(classify([[bmw,.7]]).comparison,/106 deutsche Inserate/)
+assert.equal(classify([[bmw,.39],[golf,.37]]).model,base.model)
+assert.equal(classify([[bmw,.3]]).value,undefined)
+assert.equal(classify([[0,.95]]).value,undefined)
+assert.equal(classify([[bmw,.01]]).model,base.model)
+for(const [a,b,n] of Object.values(catalog[1]))assert(n>=6 && a<=b)
+console.log('Catalog and comparison checks OK')
